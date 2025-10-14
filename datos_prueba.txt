@@ -1,0 +1,10 @@
+# Ejemplo válido
+{"placa": "ABC123", "vin": "1HGCM82633A004352", "marca": "Honda", "modelo": "Accord", "anio": 2020, "color": "Rojo", "tipo": "PARTICULAR", "numero_motor": "M123456", "propietario": {"nombre": "Juan Perez", "cedula": "1234567"}}
+# Placa inválida
+{"placa": "A1C123", "vin": "1HGCM82633A004352", "marca": "Toyota", "modelo": "Corolla", "anio": 2019, "color": "Azul", "tipo": "PARTICULAR", "numero_motor": "M654321", "propietario": {"nombre": "Ana Lopez", "cedula": "7654321"}}
+# VIN inválido (longitud)
+{"placa": "XYZ-789", "vin": "1HGCM82633A00435", "marca": "Ford", "modelo": "Fiesta", "anio": 2018, "color": "Negro", "tipo": "COMERCIAL", "numero_motor": "M111111", "propietario": {"nombre": "Carlos Ruiz", "cedula": "123456"}}
+# Cédula inválida (caracteres)
+{"placa": "DEF456", "vin": "1HGCM82633A004352", "marca": "Chevrolet", "modelo": "Spark", "anio": 2021, "color": "Verde", "tipo": "MOTOCICLETA", "numero_motor": "M222222", "propietario": {"nombre": "Luis Gomez", "cedula": "12A4567"}}
+# Año inválido (no numérico)
+{"placa": "GHI789", "vin": "1HGCM82633A004352", "marca": "Nissan", "modelo": "Sentra", "anio": "dosmilveinte", "color": "Blanco", "tipo": "PARTICULAR", "numero_motor": "M333333", "propietario": {"nombre": "Maria Torres", "cedula": "9876543"}}

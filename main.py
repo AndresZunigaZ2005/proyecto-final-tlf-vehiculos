@@ -89,7 +89,35 @@ def mostrar_regex_y_automatas():
     else:
         print("Campo no reconocido.")
 
-# Agrega al menú principal:
+def mostrar_datos_prueba():
+    print("\n=== DATOS DE PRUEBA ===")
+    ruta = "datos_prueba.txt"
+    try:
+        with open(ruta, encoding="utf-8") as f:
+            lineas = f.readlines()
+    except FileNotFoundError:
+        print(f"No se encontró el archivo {ruta}.")
+        return
+
+    for i, linea in enumerate(lineas, 1):
+        linea = linea.strip()
+        if not linea or linea.startswith("#"):
+            continue
+        try:
+            data = json.loads(linea)
+        except Exception as e:
+            print(f"[Línea {i}] ❌ Error de formato JSON: {e}")
+            continue
+
+        ok, errors = V.validar_vehicle_dict(data)
+        print(f"\n[Línea {i}] Datos: {data}")
+        if ok:
+            print("✅ Válido (puede ser ingresado)")
+        else:
+            print("❌ Inválido. Errores:")
+            for e in errors:
+                print(" -", e)
+
 def main_loop():
     import storage
     storage.init_db()
@@ -98,7 +126,8 @@ def main_loop():
         print("1) Registrar vehículo")
         print("2) Listar vehículos")
         print("3) Ver expresiones regulares y autómatas")
-        print("4) Salir")
+        print("4) Probar datos de ejemplo")
+        print("5) Salir")
         opt = input("Opción: ").strip()
         if opt == '1':
             crear_vehicle_interactivo()
@@ -106,7 +135,9 @@ def main_loop():
             listar()
         elif opt == '3':
             mostrar_regex_y_automatas()
-        elif opt == '4' or opt.lower() == 'salir':
+        elif opt == '4':
+            mostrar_datos_prueba()
+        elif opt == '5' or opt.lower() == 'salir':
             break
         else:
             print("Opción inválida.")
