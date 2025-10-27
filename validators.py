@@ -20,10 +20,18 @@ VIN_TRANSLITERATION = {
 VIN_WEIGHTS = [8,7,6,5,4,3,2,10,0,9,8,7,6,5,4,3,2]
 
 def validar_placa(placa: str) -> bool:
+    """
+    Verifica si la placa cumple el formato colombiano
+    Ej: ABC-123 o ABC123
+    """
     placa = placa.strip().upper()
     return bool(PLACA_REGEX.match(placa) or PLACA_MOTO_REGEX.match(placa))
 
 def validar_cedula(cedula: str) -> bool:
+    """
+    Verifica si la cédula cumple el formato colombiano
+    Ej: 1094889063
+    """
     return bool(CEDULA_REGEX.match(cedula.strip()))
 
 def transliterate_vin_char(ch: str) -> int:

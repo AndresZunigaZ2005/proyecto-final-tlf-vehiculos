@@ -65,17 +65,33 @@ def mostrar_regex_y_automatas():
     print("Cédula: ^\\d{6,10}$")
     print("VIN: ^[A-HJ-NPR-Z0-9]{17}$ (más validación del dígito verificador)\n")
 
-    print("=== AUTÓMATA DE PLACA ===")
-    tabla,_,_ = A.construir_dfa_placa()
-    print(tabla, "\n")
+    def dibujar_automata(tabla, inicial, finales, nombre):
+        print(f"--- AUTÓMATA DE {nombre.upper()} ---")
+        df = tabla.copy()
+        # Marcar el estado inicial y finales
+        def marcar_estado(e):
+            if e == inicial and e in finales:
+                return f"*{e}* (Inicial/Final)"
+            elif e == inicial:
+                return f"*{e}* (Inicial)"
+            elif e in finales:
+                return f"{e} (Final)"
+            else:
+                return e
+        df.index = [marcar_estado(e) for e in df.index]
+        print(df)
+        print(f"\nNodo inicial: {inicial}")
+        print(f"Nodos de éxito (finales): {', '.join(finales)}")
+        print("Caminos posibles: Cada fila indica las transiciones desde ese estado según el símbolo recibido.\n")
 
-    print("=== AUTÓMATA DE CÉDULA ===")
-    tabla,_,_ = A.construir_dfa_cedula()
-    print(tabla, "\n")
+    tabla, inicial, finales = A.construir_dfa_placa()
+    dibujar_automata(tabla, inicial, finales, "placa")
 
-    print("=== AUTÓMATA DE VIN ===")
-    tabla,_,_ = A.construir_dfa_vin()
-    print(tabla, "\n")
+    tabla, inicial, finales = A.construir_dfa_cedula()
+    dibujar_automata(tabla, inicial, finales, "cédula")
+
+    tabla, inicial, finales = A.construir_dfa_vin()
+    dibujar_automata(tabla, inicial, finales, "vin")
 
     print("=== SIMULACIÓN ===")
     campo = input("¿Qué campo desea simular? (placa/cedula/vin): ").strip().lower()
