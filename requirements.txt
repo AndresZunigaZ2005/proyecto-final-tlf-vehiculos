@@ -1,3 +1,4 @@
 regex
 sqlalchemy
-streamlit   # opcional
+streamlit
+pandas
